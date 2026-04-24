@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard de Inversiones Personales - Gestiona tu portfolio de inversiones">
+  <title>Dashboard de Inversiones Personales</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg">
+    Saltar al contenido principal
+  </a>
+
+  <header class="bg-gray-800 border-b border-gray-700">
+    <div class="container mx-auto px-4 py-6">
+      <h1 class="text-2xl font-bold text-white">Dashboard de Inversiones Personales</h1>
+      <p class="mt-1 text-gray-400">Gestiona tu portfolio de inversiones</p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container mx-auto px-4 py-8">
+    <div id="loading-state" class="flex flex-col items-center justify-center py-20" role="status" aria-live="polite">
+      <div class="spinner mb-4"></div>
+      <p class="text-gray-400">Cargando inversiones...</p>
+    </div>
+
+    <div id="error-state" class="hidden flex flex-col items-center justify-center py-20" role="alert">
+      <svg class="w-16 h-16 text-red-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      </svg>
+      <p class="text-red-400 text-lg mb-4">No se pudieron cargar los datos</p>
+      <button id="retry-btn" class="btn btn-primary">Reintentar</button>
+    </div>
+
+    <div id="content-container" class="hidden">
+      <section id="summary-section" class="mb-8" aria-label="Resumen de cartera">
+        <h2 class="text-lg font-semibold text-gray-300 mb-4">Resumen de tu Cartera</h2>
+        <div id="summary-metrics" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        </div>
+      </section>
+
+      <section id="filters-section" class="mb-8" aria-label="Filtros de búsqueda">
+        <h2 class="text-lg font-semibold text-gray-300 mb-4">Filtrar inversiones</h2>
+        <form id="filters-form" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label for="search-input" class="block text-sm font-medium text-gray-400 mb-1">Buscar</label>
+            <input type="search" id="search-input" name="search" class="input" placeholder="Nombre o símbolo..." aria-label="Buscar por nombre o símbolo">
+          </div>
+          <div>
+            <label for="risk-select" class="block text-sm font-medium text-gray-400 mb-1">Perfil de riesgo</label>
+            <select id="risk-select" name="risk" class="select" aria-label="Filtrar por perfil de riesgo">
+              <option value="Todos">Todos</option>
+              <option value="Bajo">Bajo</option>
+              <option value="Medio">Medio</option>
+              <option value="Alto">Alto</option>
+            </select>
+          </div>
+          <div>
+            <label for="sort-select" class="block text-sm font-medium text-gray-400 mb-1">Ordenar por</label>
+            <select id="sort-select" name="sort" class="select" aria-label="Ordenar por">
+              <option value="none">Sin orden</option>
+              <option value="amount">Monto invertido</option>
+              <option value="change">Variación diaria</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="button" id="reset-filters-btn" class="btn btn-primary w-full">Limpiar filtros</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="list-section" aria-label="Listado de inversiones">
+        <h2 class="text-lg font-semibold text-gray-300 mb-4">Tus Inversiones</h2>
+        <ul id="investments-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" role="list">
+        </ul>
+
+        <div id="empty-state" class="hidden flex flex-col items-center justify-center py-16" role="status">
+          <svg class="w-16 h-16 text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <p class="text-gray-400 text-lg mb-4">No se encontraron inversiones</p>
+          <p class="text-gray-500 mb-4">Probá modificando los filtros o buscando otro término</p>
+          <button id="empty-reset-btn" class="btn btn-primary">Resetear filtros</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="detail-modal" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="absolute inset-0 bg-black/70" id="modal-backdrop"></div>
+    <div class="absolute inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-2xl bg-gray-800 rounded-xl border border-gray-700 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between p-4 border-b border-gray-700">
+        <h3 id="detail-title" class="text-xl font-semibold text-white">Detalle de Inversión</h3>
+        <button id="close-detail-btn" class="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-gray-700 transition-colors" aria-label="Cerrar">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="detail-content" class="p-6 overflow-y-auto max-h-96">
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

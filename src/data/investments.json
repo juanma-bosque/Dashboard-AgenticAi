@@ -1,0 +1,122 @@
+[
+  {
+    "id": "inv-001",
+    "name": "Apple Inc.",
+    "symbol": "AAPL",
+    "category": "Acciones",
+    "riskLevel": "Medio",
+    "investedAmount": 15000.00,
+    "currentValue": 16200.00,
+    "dailyChangePercent": 1.25,
+    "favorite": false,
+    "description": "Apple Inc. es una empresa tecnológica estadounidense que diseña y desarrolla productos de consumo, software y servicios online. Es una de las empresas más valiosas del mundo."
+  },
+  {
+    "id": "inv-002",
+    "name": "Bono Treasury 10Y",
+    "symbol": "UST10Y",
+    "category": "Bonos",
+    "riskLevel": "Bajo",
+    "investedAmount": 10000.00,
+    "currentValue": 10200.00,
+    "dailyChangePercent": 0.15,
+    "favorite": false,
+    "description": "Bono del Tesoro de Estados Unidos con vencimiento a 10 años. Considerado uno de los instrumentos de renta fija más seguros del mundo."
+  },
+  {
+    "id": "inv-003",
+    "name": "Bitcoin",
+    "symbol": "BTC",
+    "category": "Criptomonedas",
+    "riskLevel": "Alto",
+    "investedAmount": 5000.00,
+    "currentValue": 7500.00,
+    "dailyChangePercent": -2.50,
+    "favorite": false,
+    "description": "Bitcoin es la criptomoneda más grande y establecida del mercado. Conocida por su alta volatilidad y potencial de rendimiento."
+  },
+  {
+    "id": "inv-004",
+    "name": "Vanguard S&P 500 ETF",
+    "symbol": "VOO",
+    "category": "ETF",
+    "riskLevel": "Medio",
+    "investedAmount": 20000.00,
+    "currentValue": 21500.00,
+    "dailyChangePercent": 0.80,
+    "favorite": false,
+    "description": "ETF que replica el rendimiento del índice S&P 500 de Estados Unidos. Ofrece exposición diversificada a las 500 empresas más grandes de EE.UU."
+  },
+  {
+    "id": "inv-005",
+    "name": "Tesla Inc.",
+    "symbol": "TSLA",
+    "category": "Acciones",
+    "riskLevel": "Alto",
+    "investedAmount": 8000.00,
+    "currentValue": 9200.00,
+    "dailyChangePercent": 3.20,
+    "favorite": false,
+    "description": "Tesla es una empresa de energía limpia y vehículos eléctricos. Líder mundial en la fabricación de autos eléctricos y soluciones de almacenamiento de energía."
+  },
+  {
+    "id": "inv-006",
+    "name": "Bono Corporativo AAA",
+    "symbol": "CORP-AAA",
+    "category": "Bonos",
+    "riskLevel": "Bajo",
+    "investedAmount": 12000.00,
+    "currentValue": 12180.00,
+    "dailyChangePercent": 0.05,
+    "favorite": false,
+    "description": "Bono corporativo de alta calificación crediticia AAA. Ofrece estabilidad y rendimientos predecibles para carteras conservadoras."
+  },
+  {
+    "id": "inv-007",
+    "name": "NVIDIA Corporation",
+    "symbol": "NVDA",
+    "category": "Acciones",
+    "riskLevel": "Medio",
+    "investedAmount": 6000.00,
+    "currentValue": 8400.00,
+    "dailyChangePercent": 1.90,
+    "favorite": false,
+    "description": "NVIDIA es líder en unidades de procesamiento gráfico (GPU) para gaming, inteligencia artificial y centros de datos."
+  },
+  {
+    "id": "inv-008",
+    "name": "Ethereum",
+    "symbol": "ETH",
+    "category": "Criptomonedas",
+    "riskLevel": "Alto",
+    "investedAmount": 3000.00,
+    "currentValue": 3600.00,
+    "dailyChangePercent": -1.80,
+    "favorite": false,
+    "description": "Ethereum es la segunda criptomoneda más grande por capitalización de mercado. Su tecnología de contratos inteligentes la distingue de Bitcoin."
+  },
+  {
+    "id": "inv-009",
+    "name": "iShares MSCI World",
+    "symbol": "URTH",
+    "category": "ETF",
+    "riskLevel": "Medio",
+    "investedAmount": 14000.00,
+    "currentValue": 14800.00,
+    "dailyChangePercent": 0.45,
+    "favorite": false,
+    "description": "ETF que replica el índice MSCI World, ofreciendo exposición a empresas grandes y medianas de países desarrollados."
+  },
+  {
+    "id": "inv-010",
+    "name": "Plazo Fijo Digital",
+    "symbol": "PFIJODIG",
+    "category": "Renta Fija",
+    "riskLevel": "Bajo",
+    "investedAmount": 25000.00,
+    "currentValue": 26250.00,
+    "dailyChangePercent": 0.02,
+    "favorite": false,
+    "description": "Inversión en depósito a plazo fijo con tasa fija anual. Ideal para preservación de capital con rendimientos garantizados."
+  }
+]
